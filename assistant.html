@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دفء - لوحة المساعد</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="assistant-page-warm">
+    <div class="clinic-container">
+        <!-- Header المساعد -->
+        <header class="assistant-header-warm">
+            <div class="header-content">
+                <h1>🍂 لوحة المتابعة</h1>
+                <p>مرحباً بعودتك! فيه طلبات في انتظارك</p>
+            </div>
+            <div class="header-actions">
+                <button id="refreshBtn" class="btn-icon-warm">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+                <button id="manageSlotsBtn" class="btn-icon-warm">
+                    <i class="fas fa-calendar-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- بطاقات الإحصائيات -->
+        <div class="stats-grid-warm">
+            <div class="stat-card-warm">
+                <div class="stat-icon" style="background: #c06d4a;">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>في الانتظار</h3>
+                    <p id="newRequests">0</p>
+                </div>
+            </div>
+            
+            <div class="stat-card-warm">
+                <div class="stat-icon" style="background: #7f5539;">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>مؤكد اليوم</h3>
+                    <p id="todayConfirmed">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- التبويبات -->
+        <div class="tabs-container-warm">
+            <div class="tabs-warm">
+                <button class="tab-btn-warm active" data-tab="pending">
+                    <i class="fas fa-hourglass-half"></i>
+                    <span>طلبات جديدة</span>
+                    <span class="badge" id="pendingCount">0</span>
+                </button>
+                <button class="tab-btn-warm" data-tab="confirmed">
+                    <i class="fas fa-check-double"></i>
+                    <span>مؤكد</span>
+                </button>
+                <button class="tab-btn-warm" data-tab="followup">
+                    <i class="fas fa-clock"></i>
+                    <span>متابعة</span>
+                </button>
+                <button class="tab-btn-warm" data-tab="history">
+                    <i class="fas fa-archive"></i>
+                    <span>سابق</span>
+                </button>
+            </div>
+
+            <div class="tab-content-warm">
+                <!-- طلبات جديدة -->
+                <div id="pending" class="tab-pane-warm active">
+                    <div class="requests-grid" id="pendingContainer"></div>
+                </div>
+
+                <!-- مؤكد (هنا هنضيف الأيقونة) -->
+                <div id="confirmed" class="tab-pane-warm">
+                    <div class="filters-warm">
+                        <input type="date" id="filterDate" class="filter-input-warm">
+                        <select id="filterDoctor" class="filter-input-warm">
+                            <option value="">كل الأطباء</option>
+                            <option value="د. أحمد محمد">د. أحمد محمد</option>
+                            <option value="د. سارة علي">د. سارة علي</option>
+                            <option value="د. خالد عمر">د. خالد عمر</option>
+                        </select>
+                        <button id="applyFilters" class="btn-filter-warm">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="appointments-grid" id="confirmedContainer"></div>
+                </div>
+
+                <!-- متابعة -->
+                <div id="followup" class="tab-pane-warm">
+                    <div class="followup-grid" id="followupContainer"></div>
+                </div>
+
+                <!-- سابق -->
+                <div id="history" class="tab-pane-warm">
+                    <div class="history-grid" id="historyContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد الحجز (الموجودة) -->
+    <div id="confirmModal" class="modal-warm">
+        <div class="modal-content-warm">
+            <span class="close-warm">&times;</span>
+            <h2><i class="fas fa-check-circle"></i> تأكيد الحجز</h2>
+            
+            <div class="modal-body-warm">
+                <div class="patient-summary-warm">
+                    <p><strong>المريض:</strong> <span id="confirmPatientName"></span></p>
+                    <p><strong>الدكتور:</strong> <span id="confirmDoctorName"></span></p>
+                    <p><strong>التاريخ:</strong> <span id="confirmDate"></span></p>
+                    <p><strong>الوقت:</strong> <span id="confirmTime"></span></p>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-dollar-sign"></i> السعر (اختياري)</label>
+                    <input type="number" id="appointmentPrice" placeholder="مثال: 300" min="0" step="10">
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> موعد المتابعة (اختياري)</label>
+                    <div class="followup-datetime-warm">
+                        <input type="date" id="followupDate">
+                        <input type="time" id="followupTime">
+                    </div>
+                    <small>لو محتاج متابعة، حدد موعد تاني</small>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-stethoscope"></i> ملاحظات إضافية</label>
+                    <textarea id="doctorNotes" rows="3" placeholder="أي تعليمات أو ملاحظات للمريض..."></textarea>
+                </div>
+                
+                <div class="modal-actions-warm">
+                    <button id="finalConfirmBtn" class="btn-confirm-warm">
+                        <i class="fas fa-check"></i> تأكيد وإرسال
+                    </button>
+                    <button id="cancelModalBtn" class="btn-cancel-warm">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تسجيل الدفع والمتابعة (الجديدة) -->
+    <div id="paymentModal" class="modal-warm">
+        <div class="modal-content-warm">
+            <span class="close-warm" onclick="closePaymentModal()">&times;</span>
+            <h2><i class="fas fa-money-bill-wave"></i> تسجيل الدفع والمتابعة</h2>
+            
+            <div class="modal-body-warm">
+                <div class="patient-summary-warm" id="paymentPatientSummary">
+                    <!-- هيتعبأ بالجافاسكريبت -->
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-dollar-sign"></i> المبلغ اللي دفعه المريض</label>
+                    <input type="number" id="paymentAmount" placeholder="مثال: 300" min="0" step="10" required>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> موعد المتابعة (لو عايز تحدد)</label>
+                    <div class="followup-datetime-warm">
+                        <input type="date" id="paymentFollowupDate">
+                        <input type="time" id="paymentFollowupTime">
+                    </div>
+                    <small>لو المريض محتاج متابعة، حدد موعد تاني</small>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-coins"></i> باقي الفلوس (اختياري)</label>
+                    <input type="number" id="remainingAmount" placeholder="لو فيه متبقي" min="0" step="10">
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-notes-medical"></i> ملاحظات إضافية</label>
+                    <textarea id="paymentNotes" rows="3" placeholder="أي تعليمات أو ملاحظات للمريض..."></textarea>
+                </div>
+                
+                <div class="modal-actions-warm">
+                    <button id="sendPaymentBtn" class="btn-confirm-warm" onclick="sendPaymentAndFollowup()">
+                        <i class="fab fa-whatsapp"></i> إرسال للواتساب
+                    </button>
+                    <button class="btn-cancel-warm" onclick="closePaymentModal()">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إدارة المواعيد -->
+    <div id="slotsModal" class="modal-warm">
+        <div class="modal-content-warm modal-large-warm">
+            <span class="close-warm">&times;</span>
+            <h2><i class="fas fa-calendar-alt"></i> إدارة المواعيد المتاحة</h2>
+            
+            <div class="slots-management-warm">
+                <div class="add-slot-section-warm">
+                    <h3>➕ إضافة موعد جديد</h3>
+                    <div class="form-group">
+                        <label>الطبيب</label>
+                        <select id="slotDoctor">
+                            <option value="د. أحمد محمد">د. أحمد محمد</option>
+                            <option value="د. سارة علي">د. سارة علي</option>
+                            <option value="د. خالد عمر">د. خالد عمر</option>
+                        </select>
+                    </div>
+                    <div class="form-row-warm">
+                        <div class="form-group">
+                            <label>التاريخ</label>
+                            <input type="date" id="slotDate">
+                        </div>
+                        <div class="form-group">
+                            <label>الوقت</label>
+                            <input type="time" id="slotTime">
+                        </div>
+                    </div>
+                    <button id="addSlotBtn" class="btn-warm-small">
+                        <i class="fas fa-plus"></i> إضافة للمواعيد
+                    </button>
+                </div>
+                
+                <div class="slots-list-section-warm">
+                    <h3>📋 المواعيد المتاحة حالياً</h3>
+                    <div class="slots-list" id="slotsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="assistant.js"></script>
+</body>
+</html>

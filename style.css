@@ -1,0 +1,914 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #fdf8f3;  /* بيج فاتح جداً */
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* خلفية دافئة */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(205, 157, 120, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(139, 90, 60, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.clinic-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== HEADER المريض - ألوان دافئة ========== */
+.warm-header {
+    background: #fff9f0;
+    backdrop-filter: blur(10px);
+    border-radius: 40px;
+    padding: 40px;
+    margin-bottom: 40px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(139, 90, 60, 0.1);
+    border: 1px solid rgba(205, 157, 120, 0.2);
+    animation: floatWarm 6s ease-in-out infinite;
+}
+
+@keyframes floatWarm {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.warm-header h1 {
+    font-size: 3.5em;
+    background: linear-gradient(135deg, #8B5A3C, #CD9D78);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.warm-header p {
+    color: #7F5539;
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+.header-decoration span {
+    font-size: 2em;
+    margin: 0 10px;
+    animation: sparkleWarm 2.5s ease-in-out infinite;
+}
+
+@keyframes sparkleWarm {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2) rotate(5deg); }
+}
+
+/* ========== بطاقة الحجز - ألوان بني وكافيه ========== */
+.booking-card-warm {
+    background: #fff9f0;
+    backdrop-filter: blur(10px);
+    border-radius: 40px;
+    padding: 40px;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 25px 50px -12px rgba(99, 67, 45, 0.25);
+    border: 1px solid rgba(205, 157, 120, 0.3);
+    transition: all 0.3s;
+}
+
+.booking-card-warm:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 60px -12px rgba(139, 90, 60, 0.3);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.card-header i {
+    font-size: 2.5em;
+    color: #B67A4F;
+}
+
+.card-header h2 {
+    font-size: 1.8em;
+    color: #4A3B2F;
+}
+
+/* ========== عناصر الفورم ========== */
+.booking-form .form-group {
+    margin-bottom: 25px;
+}
+
+.booking-form label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: #7F5539;
+    font-weight: 600;
+}
+
+.booking-form label i {
+    color: #B67A4F;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #EADBCF;
+    border-radius: 20px;
+    font-size: 16px;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.3s;
+    background: white;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+    border-color: #B67A4F;
+    box-shadow: 0 0 0 4px rgba(182, 122, 79, 0.1);
+    outline: none;
+}
+
+.booking-form small {
+    display: block;
+    color: #9C7B64;
+    font-size: 12px;
+    margin-top: 5px;
+    margin-right: 15px;
+}
+
+/* ========== الزر الرئيسي - بني دافئ ========== */
+.btn-warm {
+    background: linear-gradient(135deg, #8B5A3C, #B67A4F);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1.2em;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-warm::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 241, 229, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-warm:hover::before {
+    left: 100%;
+}
+
+.btn-warm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px -8px rgba(139, 90, 60, 0.5);
+}
+
+.btn-warm:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========== رسالة نجاح/خطأ - ألوان دافئة ========== */
+.message-popup-warm {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 20px;
+    animation: slideInWarm 0.3s ease;
+    display: none;
+}
+
+@keyframes slideInWarm {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-popup-warm.success {
+    background: #E6D5B8;
+    color: #5D3A1A;
+    border-right: 5px solid #8B5A3C;
+}
+
+.message-popup-warm.error {
+    background: #F4D3C2;
+    color: #8B3E2A;
+    border-right: 5px solid #B75D42;
+}
+
+/* ========== صفحة المساعد - ألوان ترابية ========== */
+.assistant-page-warm {
+    background: #FDF3E7;
+}
+
+/* Header المساعد */
+.assistant-header-warm {
+    background: #FFF8F0;
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(182, 122, 79, 0.2);
+    box-shadow: 0 10px 30px rgba(99, 67, 45, 0.1);
+}
+
+.assistant-header-warm h1 {
+    font-size: 2em;
+    color: #4A3B2F;
+}
+
+.assistant-header-warm p {
+    color: #7F5539;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-icon-warm {
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 15px;
+    background: #F3E9DE;
+    color: #7F5539;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-icon-warm:hover {
+    transform: rotate(180deg);
+    background: #B67A4F;
+    color: white;
+}
+
+/* ========== بطاقات الإحصائيات (باقي 2 بس) ========== */
+.stats-grid-warm {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.stat-card-warm {
+    background: #FFF8F0;
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s;
+    border: 1px solid rgba(182, 122, 79, 0.2);
+    box-shadow: 0 10px 20px rgba(99, 67, 45, 0.1);
+}
+
+.stat-card-warm:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(139, 90, 60, 0.15);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-icon i {
+    font-size: 30px;
+    color: white;
+}
+
+.stat-info h3 {
+    color: #7F5539;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.stat-info p {
+    color: #4A3B2F;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* ========== التبويبات - ألوان دافئة ========== */
+.tabs-container-warm {
+    background: #FFF8F0;
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 20px;
+    border: 1px solid rgba(182, 122, 79, 0.2);
+}
+
+.tabs-warm {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    padding: 10px;
+    background: #F3E9DE;
+    border-radius: 20px;
+}
+
+.tab-btn-warm {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    background: none;
+    border-radius: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #7F5539;
+    transition: all 0.3s;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+}
+
+.tab-btn-warm i {
+    font-size: 1.2em;
+}
+
+.tab-btn-warm .badge {
+    background: #B75D42;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.tab-btn-warm.active {
+    background: linear-gradient(135deg, #8B5A3C, #B67A4F);
+    color: white;
+}
+
+/* ========== بطاقات الطلبات ========== */
+.request-card {
+    background: white;
+    border-radius: 25px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(182, 122, 79, 0.2);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.request-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(135deg, #B67A4F, #CD9D78);
+}
+
+.request-card:hover {
+    transform: translateX(-5px);
+    box-shadow: 0 10px 30px rgba(139, 90, 60, 0.15);
+}
+
+.request-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.request-header h3 {
+    color: #4A3B2F;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-badge {
+    padding: 5px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-badge.pending {
+    background: #F3E9DE;
+    color: #8B5A3C;
+}
+
+.status-badge.confirmed {
+    background: #D9D0B0;
+    color: #5D3A1A;
+}
+
+.status-badge.followup {
+    background: #E6D5B8;
+    color: #7F5539;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #7F5539;
+}
+
+.detail-item i {
+    width: 30px;
+    height: 30px;
+    background: #F3E9DE;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #B67A4F;
+}
+
+.price-tag {
+    font-size: 1.3em;
+    font-weight: 700;
+    color: #8B5A3C;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.btn-confirm-warm {
+    background: #8B5A3C;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s;
+}
+
+.btn-followup-warm {
+    background: #B67A4F;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s;
+}
+
+.btn-confirm-warm:hover, .btn-followup-warm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(139, 90, 60, 0.3);
+}
+
+/* ========== نافذة تأكيد - ألوان دافئة ========== */
+.modal-warm {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(74, 59, 47, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content-warm {
+    background: #FFF8F0;
+    border-radius: 40px;
+    padding: 30px;
+    max-width: 500px;
+    margin: 50px auto;
+    position: relative;
+    border: 1px solid rgba(182, 122, 79, 0.3);
+    box-shadow: 0 25px 50px -12px rgba(74, 59, 47, 0.5);
+}
+
+.modal-content-warm h2 {
+    color: #4A3B2F;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.close-warm {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #9C7B64;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-warm:hover {
+    color: #8B5A3C;
+}
+
+.patient-summary-warm {
+    background: #F3E9DE;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.patient-summary-warm p {
+    margin: 10px 0;
+    color: #7F5539;
+}
+
+.followup-datetime-warm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.modal-actions-warm {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.btn-cancel-warm {
+    background: #D9C5B0;
+    color: #4A3B2F;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s;
+}
+
+.btn-cancel-warm:hover {
+    background: #C4A88C;
+}
+
+/* ========== إدارة المواعيد ========== */
+.slots-management-warm {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.add-slot-section-warm {
+    background: #F3E9DE;
+    padding: 20px;
+    border-radius: 25px;
+}
+
+.add-slot-section-warm h3,
+.slots-list-section-warm h3 {
+    color: #4A3B2F;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.form-row-warm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.btn-warm-small {
+    background: #8B5A3C;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    width: 100%;
+    transition: all 0.3s;
+}
+
+.btn-warm-small:hover {
+    background: #B67A4F;
+    transform: translateY(-2px);
+}
+
+.slots-list {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #F3E9DE;
+    border-radius: 20px;
+}
+
+.slot-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: white;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(182, 122, 79, 0.2);
+}
+
+.slot-item-info {
+    display: flex;
+    gap: 15px;
+    color: #7F5539;
+}
+
+.slot-item-actions button {
+    background: #F4D3C2;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    color: #8B3E2A;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.slot-item-actions button:hover {
+    background: #B75D42;
+    color: white;
+}
+
+/* ========== فلتر ========== */
+.filters-warm {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-input-warm {
+    padding: 10px 15px;
+    border: 2px solid #EADBCF;
+    border-radius: 15px;
+    font-family: 'Cairo', sans-serif;
+    flex: 1;
+}
+
+.btn-filter-warm {
+    padding: 10px 20px;
+    background: #8B5A3C;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-filter-warm:hover {
+    background: #B67A4F;
+}
+
+/* ========== لا توجد بيانات ========== */
+.no-data {
+    text-align: center;
+    padding: 50px;
+    color: #9C7B64;
+    font-size: 1.2em;
+    background: #F3E9DE;
+    border-radius: 30px;
+}
+
+/* ========== سكرول ناعم ========== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F3E9DE;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #8B5A3C, #B67A4F);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #B67A4F, #8B5A3C);
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 768px) {
+    .stats-grid-warm {
+        grid-template-columns: 1fr;
+    }
+    
+    .tabs-warm {
+        flex-wrap: wrap;
+    }
+    
+    .tab-btn-warm {
+        flex: auto;
+        width: calc(50% - 5px);
+    }
+    
+    .slots-management-warm {
+        grid-template-columns: 1fr;
+    }
+    
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* إضافة في ملف style.css */
+
+/* زر الحذف */
+.btn-delete-warm {
+    background: #B75D42;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s;
+}
+
+.btn-delete-warm:hover {
+    background: #8B3E2A;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(139, 62, 42, 0.3);
+}
+
+/* قسم الدفع */
+.payment-section {
+    grid-column: 1 / -1;
+    background: #F3E9DE;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 10px;
+}
+
+.payment-control {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+}
+
+.paid-input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 2px solid #EADBCF;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+}
+
+.btn-paid-warm {
+    background: #7F5539;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s;
+}
+
+.btn-paid-warm:hover {
+    background: #8B5A3C;
+    transform: translateY(-2px);
+}
+
+.paid-amount {
+    background: #D9D0B0;
+    padding: 10px 20px;
+    border-radius: 12px;
+    color: #5D3A1A;
+    font-weight: 600;
+    width: 100%;
+    text-align: center;
+}
+/* أيقونة الدفع */
+.payment-icon-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #7F5539;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 12px;
+    transition: all 0.3s;
+    margin-right: auto;
+}
+
+.payment-icon-btn:hover {
+    background: #F3E9DE;
+    transform: scale(1.1);
+    color: #B67A4F;
+}
+
+/* حالة الدفع */
+.paid-status {
+    background: #E6F0E6;
+    padding: 8px 15px;
+    border-radius: 12px;
+    color: #2C6B2C !important;
+}
+
+.unpaid-status {
+    background: #FFF0E6;
+    padding: 8px 15px;
+    border-radius: 12px;
+    color: #B75D42 !important;
+}
+
+/* تعديل شكل رأس البطاقة */
+.request-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.request-header h3 {
+    flex: 1;
+}
